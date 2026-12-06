@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Student Manager{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+    <a class="back-link" href="{{ url_for('index') }}">
+        ← Back to dashboard
+    </a>
+
+    <section class="panel form-panel">
+
+        <p class="eyebrow">STUDENT DETAILS</p>
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="muted">
+            Enter the student information below.
+        </p>
+
+        <form method="POST" class="student-form">
+
+            <label>
+                Full Name *
+                <input type="text" name="name"
+                       placeholder="Enter student name"
+                       value="{{ student.name if student else '' }}"
+                       required>
+            </label>
+
+            <label>
+                Email Address *
+                <input type="email" name="email"
+                       placeholder="student@example.com"
+                       value="{{ student.email if student else '' }}"
+                       required>
+            </label>
+
+            <label>
+                Course *
+                <input type="text" name="course"
+                       placeholder="Enter course"
+                       value="{{ student.course if student else '' }}"
+                       required>
+            </label>
+
+            <label>
+                Phone Number
+                <input type="tel" name="phone"
+                       placeholder="Enter phone number"
+                       value="{{ student.phone if student else '' }}">
+            </label>
+
+            <div class="form-actions">
+
+                <a class="button secondary"
+                   href="{{ url_for('index') }}">
+                    Cancel
+                </a>
+
+                <button class="button" type="submit">
+                    {{ "Save Changes" if student else "Add Student" }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+</div>
+{% endblock %}
